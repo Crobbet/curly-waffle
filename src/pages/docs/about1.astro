@@ -1,0 +1,465 @@
+---
+import DocLayout from "../../layouts/DocLayout.astro";
+import "../../styles/global.css";
+
+const orgName = "Children &d Organization";
+const pageTitle = `আমাদের সম্পর্কে — ${orgName}`;
+
+const advisors = [
+    {
+        role: "প্রধান উপদেষ্টা (Chief Advisor)",
+        pillar: "সামগ্রিক সংগঠন",
+        duties: "সংগঠনের সামগ্রিক ভিশন, কৌশলগত পরিকল্পনা এবং সর্বোচ্চ নীতিগত পরামর্শ প্রদান।",
+    },
+    {
+        role: "ইসলামিক ও নৈতিকতা বিষয়ক উপদেষ্টা (Advisor on Islamic Affairs & Ethics)",
+        pillar: "Religion (Islam)",
+        duties: "ইসলামিক মূল্যবোধ, নৈতিক শিক্ষা, যাকাত/সদকা ব্যবস্থাপনা এবং শরিয়াহসম্মত কার্যক্রমে দিকনির্দেশনা।",
+    },
+    {
+        role: "জলবায়ু ও পরিবেশ উপদেষ্টা (Advisor on Climate & Environment)",
+        pillar: "Climate & Environment",
+        duties: "জলবায়ু পরিবর্তন মোকাবিলা, বৃক্ষরোপণ, বর্জ্য ব্যবস্থাপনা ও পরিবেশবান্ধব প্রকল্প প্রণয়নে সহায়তা।",
+    },
+    {
+        role: "স্বাস্থ্য ও পুষ্টি বিষয়ক উপদেষ্টা (Advisor on Health & Nutrition)",
+        pillar: "Health & Children",
+        duties: "শিশু ও মাতৃস্বাস্থ্য, টিকাদান, পুষ্টি সচেতনতা এবং ফ্রি মেডিকেল ক্যাম্প পরিচালনায় পরামর্শ।",
+    },
+    {
+        role: "শিক্ষা ও শিশু বিকাশ উপদেষ্টা (Advisor on Learning & Child Development)",
+        pillar: "Learning & Children",
+        duties: "শিশুদের আধুনিক ও নৈতিক শিক্ষা কারিকুলাম, বৃত্তি প্রকল্প এবং মনস্তাত্ত্বিক বিকাশে দিকনির্দেশনা।",
+    },
+    {
+        role: "বিজ্ঞান ও তথ্যপ্রযুক্তি উপদেষ্টা (Advisor on Science & Information)",
+        pillar: "Science & Information",
+        duties: "বিজ্ঞান মেলা, ডিজিটাল সাক্ষরতা, তথ্যের অবাধ প্রবাহ এবং প্রযুক্তিগত উদ্ভাবনে পরামর্শ প্রদান।",
+    },
+    {
+        role: "জাতীয় উন্নয়ন ও আইন বিষয়ক উপদেষ্টা (Advisor on Nation & Legal Affairs)",
+        pillar: "Nation & Department",
+        duties: "দেশপ্রেম, নাগরিক দায়িত্ববোধ, সরকারি নিবন্ধন ও সংগঠনের আইনি কাঠামো সুদৃঢ় রাখা।",
+    },
+];
+
+const ambassadors = [
+    {
+        role: "গুডউইল অ্যাম্বাসেডর (শিশু অধিকার) (Goodwill Ambassador for Children)",
+        pillar: "Children & Nation",
+        selection:
+            "জাতীয় পর্যায়ের পরিচিত ব্যক্তিত্ব, যাঁরা সুবিধাবঞ্চিত শিশুদের শিক্ষা ও অধিকার নিয়ে কথা বলেন।",
+    },
+    {
+        role: "ক্লাইমেট ও গ্রিন অ্যাম্বাসেডর (Climate & Green Ambassador)",
+        pillar: "Climate & Environment",
+        selection: "পরিবেশকর্মী, তরুণ জলবায়ু যোদ্ধা বা প্রকৃতিপ্রেমী পরিচিত মুখ।",
+    },
+    {
+        role: "হেলথ ও ওয়েলনেস অ্যাম্বাসেডর (Health & Wellness Ambassador)",
+        pillar: "Health",
+        selection:
+            "স্বনামধন্য চিকিৎসক, পুষ্টিবিদ বা ক্রীড়াবিদ যাঁরা স্বাস্থ্যকর জীবনযাপনে উৎসাহ দেন।",
+    },
+    {
+        role: "সায়েন্স ও ইনোভেশন অ্যাম্বাসেডর (Science & Innovation Ambassador)",
+        pillar: "Science & Information",
+        selection:
+            "তরুণ বিজ্ঞানী, অলিম্পিয়াড বিজয়ী, প্রযুক্তিবিদ বা জনপ্রিয় বিজ্ঞান লেখক।",
+    },
+    {
+        role: "ইসলামিক কালচারাল অ্যাম্বাসেডর (Islamic Cultural Ambassador)",
+        pillar: "Religion (Islam)",
+        selection:
+            "জনপ্রিয় ইসলামি আলোচক, নাশিদ শিল্পী বা নৈতিক মূল্যবোধ প্রচারক ব্যক্তিত্ব।",
+    },
+    {
+        role: "ইয়ুথ ও এডুকেশন অ্যাম্বাসেডর (Youth & Learning Ambassador)",
+        pillar: "Learning & Nation",
+        selection: "শিক্ষাবিদ, মোটিভেশনাল স্পিকার বা মেধাবী শিক্ষার্থী প্রতিনিধি।",
+    },
+];
+
+const executiveRoles = [
+    {
+        title: "সভাপতি / চেয়ারম্যান (President / Chairman)",
+        desc: "সংগঠনের প্রধান নির্বাহী, যিনি সকল সভায় সভাপতিত্ব করবেন এবং সংগঠনের প্রতিনিধিত্ব করবেন।",
+    },
+    {
+        title: "সহ-সভাপতি (Vice President - ১ ও ২)",
+        desc: "সভাপতির অনুপস্থিতিতে দায়িত্ব পালন এবং বিভিন্ন বিভাগের কাজের সমন্বয় সাধন।",
+    },
+    {
+        title: "সাধারণ সম্পাদক (General Secretary)",
+        desc: "সংগঠনের সামগ্রিক প্রশাসনিক কার্যক্রম, দাপ্তরিক নথিপত্র এবং কর্মসূচি বাস্তবায়নের প্রধান সমন্বয়ক।",
+    },
+    {
+        title: "যুগ্ম সাধারণ সম্পাদক (Joint General Secretary)",
+        desc: "সাধারণ সম্পাদকের কাজে সহায়তা এবং আঞ্চলিক শাখাগুলোর সাথে যোগাযোগ রক্ষা।",
+    },
+    {
+        title: "সাংগঠনিক সম্পাদক (Organizing Secretary)",
+        desc: "সদস্য সংগ্রহ, স্বেচ্ছাসেবক দল গঠন এবং মাঠপর্যায়ের কার্যক্রম শক্তিশালী করা।",
+    },
+    {
+        title: "অর্থ সম্পাদক / কোষাধ্যক্ষ (Treasurer / Finance Secretary)",
+        desc: "তহবিল সংগ্রহ, আয়-ব্যয়ের হিসাব সংরক্ষণ এবং বার্ষিক অডিট নিশ্চিত করা।",
+    },
+    {
+        title: "দপ্তর সম্পাদক (Office Secretary)",
+        desc: "অফিস ব্যবস্থাপনা, চিঠিপত্র আদান-প্রদান এবং সদস্যদের তথ্যভান্ডার সংরক্ষণ।",
+    },
+    {
+        title: "প্রচার ও গণমাধ্যম সম্পাদক (Press & Media Secretary)",
+        desc: "সংবাদমাধ্যম, সোশ্যাল মিডিয়া এবং জনসংযোগ কার্যক্রম পরিচালনা।",
+    },
+];
+
+const deptSecretaries = [
+    {
+        role: "শিশু কল্যাণ ও অধিকার বিষয়ক সম্পাদক (Child Welfare & Rights Secretary)",
+        pillar: "Children",
+        duties: "শিশুশ্রম রোধ, শিশুদের নিরাপত্তা, বিনোদন ও মৌলিক অধিকার নিশ্চিতকরণ।",
+    },
+    {
+        role: "জলবায়ু ও দুর্যোগ ব্যবস্থাপনা সম্পাদক (Climate & Disaster Secretary)",
+        pillar: "Climate",
+        duties: "জলবায়ু সচেতনতা ক্যাম্পেইন, দুর্যোগকালীন ত্রাণ ও পুনর্বাসন কার্যক্রম পরিচালনা।",
+    },
+    {
+        role: "স্বাস্থ্য ও চিকিৎসা সেবা বিষয়ক সম্পাদক (Health & Medical Secretary)",
+        pillar: "Health",
+        duties: "ফ্রি মেডিকেল ক্যাম্প, রক্তদান কর্মসূচি ও পরিচ্ছন্নতা অভিযান পরিচালনা।",
+    },
+    {
+        role: "তথ্য ও যোগাযোগ প্রযুক্তি সম্পাদক (Information & ICT Secretary)",
+        pillar: "Information",
+        duties: "ওয়েবসাইট ও ডিজিটাল প্ল্যাটফর্ম পরিচালনা, ডেটাবেস ও তথ্যপ্রযুক্তি প্রশিক্ষণ।",
+    },
+    {
+        role: "শিক্ষা ও প্রশিক্ষণ বিষয়ক সম্পাদক (Learning & Training Secretary)",
+        pillar: "Learning",
+        duties: "সুবিধাবঞ্চিত শিশুদের পাঠদান, শিক্ষা উপকরণ বিতরণ ও দক্ষতা উন্নয়ন কর্মশালা।",
+    },
+    {
+        role: "ধর্মীয় ও নৈতিক শিক্ষা সম্পাদক (Religious Affairs Secretary - Islam)",
+        pillar: "Religion (Islam)",
+        duties: "কুরআন শিক্ষা, ইসলামিক কুইজ, নৈতিক চরিত্র গঠন ও ধর্মীয় দিবস উদযাপন।",
+    },
+    {
+        role: "পরিবেশ ও বনায়ন বিষয়ক সম্পাদক (Environment & Forestry Secretary)",
+        pillar: "Environment",
+        duties: "বৃক্ষরোপণ কর্মসূচি, প্লাস্টিক বর্জন ক্যাম্পেইন ও পরিবেশ রক্ষায় জনসচেতনতা।",
+    },
+    {
+        role: "জাতীয় চেতনা ও সমাজকল্যাণ সম্পাদক (Nation & Social Welfare Secretary)",
+        pillar: "Nation",
+        duties: "জাতীয় দিবস পালন, দেশপ্রেমমূলক অনুষ্ঠান এবং সামাজিক উন্নয়নমূলক উদ্যোগ।",
+    },
+    {
+        role: "বিজ্ঞান ও গবেষণা বিষয়ক সম্পাদক (Science & Research Secretary)",
+        pillar: "Science",
+        duties: "শিশুদের মাঝে বিজ্ঞানমনস্কতা তৈরি, বিজ্ঞান মেলা ও উদ্ভাবনী প্রজেক্ট আয়োজন।",
+    },
+];
+
+const fieldRoles = [
+    {
+        title: "কার্যনির্বাহী সদস্য (Executive Member)",
+        desc: "কেন্দ্রীয় কমিটির সিদ্ধান্ত বাস্তবায়নে সক্রিয় ভূমিকা পালনকারী সদস্য।",
+    },
+    {
+        title: "আঞ্চলিক / শাখা সমন্বয়ক (Regional / Chapter Coordinator)",
+        desc: "জেলা, উপজেলা বা শিক্ষাপ্রতিষ্ঠান ভিত্তিক শাখা পরিচালনা।",
+    },
+    {
+        title: "ক্যাম্পাস অ্যাম্বাসেডর (Campus Ambassador)",
+        desc: "স্কুল, কলেজ, মাদ্রাসা ও বিশ্ববিদ্যালয়ে সংগঠনের প্রতিনিধিত্বকারী শিক্ষার্থী।",
+    },
+    {
+        title: "শিশু প্রতিনিধি / জুনিয়র লিডার (Child Representative / Junior Leader)",
+        desc: "শিশুদের নিজস্ব মতামত তুলে ধরার জন্য শিশুদের মধ্য থেকে নির্বাচিত প্রতিনিধি।",
+    },
+    {
+        title: "সাধারণ স্বেচ্ছাসেবক (General Volunteer)",
+        desc: "মাঠপর্যায়ের সকল ইভেন্ট, ক্যাম্পেইন ও সেবামূলক কাজে অংশগ্রহণকারী সদস্য।",
+    },
+];
+---
+
+<DocLayout>
+    <html lang="bn">
+        <head>
+            <meta charset="UTF-8" />
+            <meta
+                name="viewport"
+                content="width=device-width, initial-scale=1.0"
+            />
+            <title>{pageTitle}</title>
+        </head>
+        <body class="min-h-screen bg-[#F8FAF7] text-[#1B2B22] flex flex-col justify-between antialiased selection:bg-[#E8F3E8] selection:text-[#2E7D4F]">
+            <!-- Main Content -->
+            <main class="w-full max-w-5xl mx-auto px-6 py-12 space-y-14">
+                <!-- Charter Intro -->
+                <section class="rounded-2xl bg-[#E8F3E8]/70 border border-[#2E7D4F]/20 p-6 sm:p-8">
+                    <span class="inline-block px-3.5 py-1 mb-4 text-xs sm:text-sm font-medium rounded-full bg-[#E8F3E8] text-[#2E7D4F] border border-[#2E7D4F]/20">
+                        সাংগঠনিক কাঠামো, উপদেষ্টা পরিষদ ও পদবিন্যাস
+                    </span>
+
+                    <h1 class="text-3xl sm:text-4xl font-bold text-[#1B2B22] mb-4">
+                        {orgName} — Organizational Charter & Structure
+                    </h1>
+
+                    <p class="text-base leading-relaxed text-[#1B2B22]/90 mb-4">
+                        {orgName}-এর লক্ষ্য ও কর্মপরিধি বহুমুখী হওয়ায় প্রতিষ্ঠানটিকে
+                        সুশৃঙ্খলভাবে পরিচালনা, নীতি নির্ধারণ, জনসচেতনতা সৃষ্টি এবং
+                        মাঠপর্যায়ে কার্যক্রম বাস্তবায়নের জন্য একটি সমন্বিত পদবিন্যাস
+                        প্রয়োজন। সংগঠনের নাম ও মূল স্তম্ভগুলোর সাথে সামঞ্জস্য রেখে নিচে
+                        উপদেষ্টা (Advisor), শুভেচ্ছাদূত (Brand Ambassador), নির্বাহী
+                        পরিষদ (Executive Committee) এবং বিভাগীয় পদসমূহ নির্ধারণ
+                        করা হলো।
+                    </p>
+
+                    <p class="text-base leading-relaxed text-[#4F6357] mb-6">
+                        <strong class="text-[#1B2B22]">
+                            সংগঠনের মূল স্তম্ভ পরিচিতি:
+                        </strong>{" "}
+                        শিশুদের (Children) সার্বিক বিকাশ ও অধিকার রক্ষার পাশাপাশি
+                        জলবায়ু (Climate), স্বাস্থ্য (Health), তথ্যপ্রযুক্তি
+                        (Information), শিক্ষা (Learning), ইসলামিক মূল্যবোধ ও
+                        নৈতিকতা (Religion - Islam), পরিবেশ সংরক্ষণ (Environment),
+                        জাতীয় উন্নয়ন (Nation) এবং বিজ্ঞানমনস্কতা (Science) নিয়ে কাজ
+                        করাই এই সংগঠনের প্রধান উদ্দেশ্য।
+                    </p>
+
+                    <div class="pt-4 border-t border-[#2E7D4F]/15">
+                        <p class="text-sm font-semibold text-[#2E7D4F] mb-2.5">
+                            মূল কর্মক্ষেত্র (Core Pillars):
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            {[
+                                "Climate",
+                                "Health",
+                                "Information",
+                                "Learning",
+                                "Department",
+                                "Religion (Islam)",
+                                "Environment",
+                                "Nation",
+                                "Science",
+                            ].map((pillar) => (
+                                <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-[#F8FAF7] text-[#2E7D4F] border border-[#2E7D4F]/25">
+                                    {pillar}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 1. Advisory Board -->
+                <section>
+                    <h2 class="text-2xl font-bold text-[#2E7D4F] mb-2">
+                        ১. উপদেষ্টা পরিষদ (Advisory Board) – বিষয়ভিত্তিক পদসমূহ
+                    </h2>
+                    <p class="text-[#4F6357] mb-5">
+                        সংগঠনের নীতিগত সিদ্ধান্ত, গবেষণা ও নৈতিক দিকনির্দেশনার জন্য
+                        নিজ নিজ ক্ষেত্রে অভিজ্ঞ ব্যক্তিদের সমন্বয়ে নিচের উপদেষ্টা পদগুলো
+                        গঠন করা যেতে পারে:
+                    </p>
+
+                    <div class="overflow-x-auto rounded-xl border border-[#2E7D4F]/20 bg-white">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-[#E8F3E8] text-[#2E7D4F] text-sm font-semibold border-b border-[#2E7D4F]/20">
+                                    <th class="py-3.5 px-4">
+                                        উপদেষ্টা পদ (Advisor Role)
+                                    </th>
+                                    <th class="py-3.5 px-4">
+                                        সংশ্লিষ্ট কর্মক্ষেত্র
+                                    </th>
+                                    <th class="py-3.5 px-4">দায়িত্ব ও ভূমিকা</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#2E7D4F]/10 text-sm sm:text-base">
+                                {advisors.map((item) => (
+                                    <tr class="hover:bg-[#F8FAF7] transition-colors align-top">
+                                        <td class="py-3.5 px-4 font-semibold text-[#1B2B22]">
+                                            {item.role}
+                                        </td>
+                                        <td class="py-3.5 px-4 text-[#2E7D4F] font-medium whitespace-nowrap">
+                                            {item.pillar}
+                                        </td>
+                                        <td class="py-3.5 px-4 text-[#4F6357]">
+                                            {item.duties}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 2. Brand Ambassadors -->
+                <section>
+                    <h2 class="text-2xl font-bold text-[#2E7D4F] mb-2">
+                        ২. ব্র্যান্ড অ্যাম্বাসেডর (Brand Ambassador) – বিষয়ভিত্তিক
+                        পদসমূহ
+                    </h2>
+                    <p class="text-[#4F6357] mb-5">
+                        সমাজে ইতিবাচক প্রভাব বিস্তারকারী, জনপ্রিয় এবং অনুকরণীয়
+                        ব্যক্তিত্বদের নিচের ক্যাটাগরিগুলোতে ব্র্যান্ড অ্যাম্বাসেডর বা
+                        শুভেচ্ছাদূত হিসেবে যুক্ত করা যেতে পারে:
+                    </p>
+
+                    <div class="overflow-x-auto rounded-xl border border-[#2E7D4F]/20 bg-white">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-[#E8F3E8] text-[#2E7D4F] text-sm font-semibold border-b border-[#2E7D4F]/20">
+                                    <th class="py-3.5 px-4">
+                                        ব্র্যান্ড অ্যাম্বাসেডর পদ
+                                    </th>
+                                    <th class="py-3.5 px-4">
+                                        সংশ্লিষ্ট কর্মক্ষেত্র
+                                    </th>
+                                    <th class="py-3.5 px-4">
+                                        কাদের নির্বাচন করা হবে
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#2E7D4F]/10 text-sm sm:text-base">
+                                {ambassadors.map((item) => (
+                                    <tr class="hover:bg-[#F8FAF7] transition-colors align-top">
+                                        <td class="py-3.5 px-4 font-semibold text-[#1B2B22]">
+                                            {item.role}
+                                        </td>
+                                        <td class="py-3.5 px-4 text-[#2E7D4F] font-medium whitespace-nowrap">
+                                            {item.pillar}
+                                        </td>
+                                        <td class="py-3.5 px-4 text-[#4F6357]">
+                                            {item.selection}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 3. Central Executive Committee -->
+                <section>
+                    <h2 class="text-2xl font-bold text-[#2E7D4F] mb-2">
+                        ৩. কেন্দ্রীয় নির্বাহী পরিষদ (Central Executive Committee)
+                    </h2>
+                    <p class="text-[#4F6357] mb-5">
+                        সংগঠনের দৈনন্দিন প্রশাসন, অর্থ ও নীতিনির্ধারণী কার্যক্রম
+                        পরিচালনার জন্য মূল নির্বাহী পদসমূহ:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {executiveRoles.map((role) => (
+                            <div class="rounded-xl border border-[#2E7D4F]/20 bg-white p-5">
+                                <h3 class="font-bold text-[#1B2B22] mb-1.5">
+                                    {role.title}
+                                </h3>
+                                <p class="text-sm sm:text-base text-[#4F6357] leading-relaxed">
+                                    {role.desc}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <!-- 4. Departmental Secretaries -->
+                <section>
+                    <h2 class="text-2xl font-bold text-[#2E7D4F] mb-2">
+                        ৪. বিষয়ভিত্তিক বিভাগীয় সম্পাদকমণ্ডলী (Departmental
+                        Secretaries)
+                    </h2>
+                    <p class="text-[#4F6357] mb-5">
+                        আপনার সংগঠনের নাম ও নির্ধারিত বিষয়গুলোকে সরাসরি বাস্তবায়নের
+                        জন্য নিচের বিশেষায়িত বিভাগীয় সম্পাদক (Secretary /
+                        Director) পদগুলো অত্যন্ত গুরুত্বপূর্ণ:
+                    </p>
+
+                    <div class="overflow-x-auto rounded-xl border border-[#2E7D4F]/20 bg-white">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-[#E8F3E8] text-[#2E7D4F] text-sm font-semibold border-b border-[#2E7D4F]/20">
+                                    <th class="py-3.5 px-4">
+                                        বিভাগীয় পদের নাম
+                                    </th>
+                                    <th class="py-3.5 px-4">সংশ্লিষ্ট স্তম্ভ</th>
+                                    <th class="py-3.5 px-4">বিভাগীয় দায়িত্ব</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#2E7D4F]/10 text-sm sm:text-base">
+                                {deptSecretaries.map((item) => (
+                                    <tr class="hover:bg-[#F8FAF7] transition-colors align-top">
+                                        <td class="py-3.5 px-4 font-semibold text-[#1B2B22]">
+                                            {item.role}
+                                        </td>
+                                        <td class="py-3.5 px-4 text-[#2E7D4F] font-medium whitespace-nowrap">
+                                            {item.pillar}
+                                        </td>
+                                        <td class="py-3.5 px-4 text-[#4F6357]">
+                                            {item.duties}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 5. General & Field Roles -->
+                <section>
+                    <h2 class="text-2xl font-bold text-[#2E7D4F] mb-2">
+                        ৫. মাঠপর্যায় ও সহায়ক পদসমূহ (General & Field Roles)
+                    </h2>
+                    <p class="text-[#4F6357] mb-5">
+                        কার্যক্রমকে তৃণমূল পর্যায়ে ছড়িয়ে দিতে এবং ভবিষ্যৎ নেতৃত্ব তৈরির
+                        জন্য নিচের পদগুলো রাখা যেতে পারে:
+                    </p>
+
+                    <div class="space-y-3">
+                        {fieldRoles.map((role) => (
+                            <div class="rounded-xl border border-[#2E7D4F]/20 bg-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                <span class="font-bold text-[#1B2B22]">
+                                    {role.title}
+                                </span>
+                                <span class="text-sm sm:text-base text-[#4F6357] sm:text-right">
+                                    {role.desc}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+
+                <!-- Bottom Call to Action -->
+                <section class="rounded-2xl bg-[#E8F3E8] border border-[#2E7D4F]/25 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-[#1B2B22] mb-1">
+                            আমাদের কার্যক্রমে যুক্ত হন বা সহায়তা করুন
+                        </h2>
+                        <p class="text-[#4F6357]">
+                            শিশুদের কল্যাণ ও মানবিক উদ্যোগে আপনার অনুদান বড় পরিবর্তন
+                            আনতে পারে।
+                        </p>
+                    </div>
+
+                    <a
+                        href="/donate"
+                        class="w-full sm:w-auto text-center px-7 py-3.5 rounded-lg bg-[#E65127] hover:bg-[#C93E18] text-white font-semibold text-base shadow-sm transition-colors shrink-0"
+                    >
+                        অনুদান দিন
+                    </a>
+                </section>
+            </main>
+
+            <!-- Footer -->
+            <footer class="w-full max-w-5xl mx-auto px-6 py-6 text-center text-sm text-[#4F6357] border-t border-[#2E7D4F]/10">
+                © ২০২৬ {orgName}
+            </footer>
+        </body>
+    </html>
+</DocLayout>

@@ -1,6 +1,7 @@
 ---
 import DocLayout from "../../layouts/DocLayout.astro";
 import "../../styles/global.css";
+const base = import.meta.env.BASE_URL;
 
 const orgName = "Children &d Organization";
 const pageTitle = `আমাদের সম্পর্কে — ${orgName}`;
@@ -448,7 +449,7 @@ const fieldRoles = [
                     </div>
 
                     <a
-                        href="/donate"
+                        href={`${base}/donate`}
                         class="w-full sm:w-auto text-center px-7 py-3.5 rounded-lg bg-[#E65127] hover:bg-[#C93E18] text-white font-semibold text-base shadow-sm transition-colors shrink-0"
                     >
                         অনুদান দিন

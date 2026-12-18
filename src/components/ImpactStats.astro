@@ -1,0 +1,38 @@
+---
+// src/components/ImpactStats.astro
+const stats = [
+    {
+        value: "0+",
+        label: "উপকৃত পরিবার",
+        color: "from-blue-600 to-blue-800",
+    },
+    { value: "0+", label: "সফল প্রকল্প", color: "from-sky-500 to-blue-600" },
+    {
+        value: "0+",
+        label: "সক্রিয় স্বেচ্ছাসেবক",
+        color: "from-cyan-500 to-sky-600",
+    },
+    {
+        value: "১০০%",
+        label: "স্বচ্ছতা ও জবাবদিহিতা",
+        color: "from-indigo-600 to-blue-700",
+    },
+];
+---
+
+<section class="relative z-10 mx-auto -mt-12 max-w-6xl px-6">
+    <div class="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+        {stats.map((stat) => (
+            <div
+                class={`rounded-2xl bg-gradient-to-br ${stat.color} p-6 text-center text-white shadow-xl shadow-blue-900/20 ring-1 ring-white/20 transition duration-300 hover:-translate-y-1`}
+            >
+                <div class="text-3xl font-extrabold sm:text-4xl">
+                    {stat.value}
+                </div>
+                <div class="mt-2 text-sm font-medium text-blue-100 sm:text-base">
+                    {stat.label}
+                </div>
+            </div>
+        ))}
+    </div>
+</section>

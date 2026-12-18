@@ -1,0 +1,210 @@
+---
+// src/components/CoreActivities.astro
+import { Image } from "astro:assets";
+
+// Replace these with your actual images in src/assets/
+import activityImg1 from "../assets/hero-1.jpg";
+import activityImg2 from "../assets/hero-2.jpg";
+import activityImg3 from "../assets/hero-3.jpg";
+
+const activities = [
+    {
+        id: "01",
+        title: "শিশু শিক্ষা উন্নয়ন",
+        description:
+            "মানসম্পন্ন শিক্ষার মাধ্যমে শিশুদের জ্ঞান এবং দক্ষতা বৃদ্ধি করি। আমরা বিশ্বাস করি শিক্ষাই শিশু উন্নয়নের মূল চাবিকাঠি।",
+        image: activityImg1,
+    },
+    {
+        id: "02",
+        title: "শিশু অধিকার সুরক্ষা",
+        description:
+            "প্রতিটি শিশুর নিরাপদ শৈশব, সুরক্ষা ও মৌলিক অধিকার নিশ্চিত করতে আমরা পরিবার ও সমাজের সাথে কাজ করছি।",
+        image: activityImg2,
+    },
+    {
+        id: "03",
+        title: "মানসিক স্বাস্থ্য সচেতনতা",
+        description:
+            "শিশু ও কিশোরদের মানসিক বিকাশ, আত্মবিশ্বাস বৃদ্ধি এবং মানসিক স্বাস্থ্য বিষয়ে সচেতনতা তৈরির বিশেষ উদ্যোগ।",
+        image: activityImg3,
+    },
+    {
+        id: "04",
+        title: "জলবায়ু ও পরিবেশ সংরক্ষণ",
+        description:
+            "সবুজ পৃথিবী গড়তে বৃক্ষরোপণ, পরিবেশবান্ধব অভ্যাস এবং শিশুদের মাঝে জলবায়ু সচেতনতা গড়ে তোলা।",
+        image: activityImg1,
+    },
+    {
+        id: "05",
+        title: "ডিজিটাল সাক্ষরতা প্রশিক্ষণ",
+        description:
+            "আধুনিক বিশ্বের সাথে তাল মেলাতে শিশু ও তরুণদের প্রাথমিক কম্পিউটার ও নিরাপদ ইন্টারনেট ব্যবহারের প্রশিক্ষণ।",
+        image: activityImg2,
+    },
+    {
+        id: "06",
+        title: "ধর্ম ও বিজ্ঞান গবেষণা",
+        description:
+            "নৈতিক মূল্যবোধ ও বৈজ্ঞানিক মনস্কতার সমন্বয়ে যুক্তিবাদী ও মানবিক প্রজন্ম গড়ে তোলার লক্ষ্যে পাঠচক্র ও গবেষণা।",
+        image: activityImg3,
+    },
+];
+---
+
+<section class="bg-[#F0F4F8] py-16 md:py-24 text-[#111827]">
+    <div class="mx-auto max-w-6xl px-6">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-start">
+            <!-- Left Column: Eyebrow, Heading, Intro & Image -->
+            <div class="lg:col-span-6">
+                <div class="flex items-center gap-3 text-sm font-medium text-[#334155]">
+                    <span>আমাদের মূল কার্যক্রম</span>
+                    <span class="h-[1px] w-10 bg-[#334155]"></span>
+                </div>
+
+                <h2 class="mt-4 text-4xl font-bold leading-tight tracking-tight text-[#0F172A] sm:text-5xl">
+                    শিশু অধিকার সুরক্ষা ও<br />
+                    সামাজিক উন্নয়ন
+                </h2>
+
+                <p class="mt-8 max-w-xl text-base leading-relaxed text-[#334155] sm:text-lg">
+                    চিলড্রেন অ্যান্ড সোসাইটি ঢাকা থেকে শিশুদের জীবনযাত্রার মান উন্নয়নে
+                    প্রতিশ্রুতিবদ্ধ। আমরা অধিকার, স্বাস্থ্য এবং শিক্ষা খাতে কাজ করি।
+                </p>
+
+                <!-- Dynamic Image Container -->
+                <div class="relative mt-8 aspect-[4/3] w-full overflow-hidden rounded-sm bg-blue-100 shadow-sm">
+                    {activities.map((item, index) => (
+                        <Image
+                            src={item.image}
+                            alt={item.title}
+                            data-activity-img={index}
+                            class={`activity-image absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+                                index === 0
+                                    ? "opacity-100"
+                                    : "opacity-0 pointer-events-none"
+                            }`}
+                            loading={index === 0 ? "eager" : "lazy"}
+                        />
+                    ))}
+                </div>
+            </div>
+
+            <!-- Right Column: Numbered Interactive List -->
+            <div class="lg:col-span-6 lg:pt-28">
+                <ul class="space-y-8">
+                    {activities.map((item, index) => (
+                        <li
+                            class="activity-item group cursor-pointer"
+                            data-index={index}
+                            data-active={index === 0 ? "true" : "false"}
+                        >
+                            <div class="flex items-start gap-5">
+                                <!-- Number Box -->
+                                <span
+                                    class={`activity-badge flex h-11 w-9 shrink-0 items-center justify-center border text-xs font-semibold transition-colors duration-200 ${
+                                        index === 0
+                                            ? "border-[#1D6FA5] bg-[#1D6FA5] text-white"
+                                            : "border-[#334155] bg-transparent text-[#334155] group-hover:border-[#1D6FA5] group-hover:text-[#1D6FA5]"
+                                    }`}
+                                >
+                                    {item.id}
+                                </span>
+
+                                <!-- Title & Expandable Description -->
+                                <div class="flex-1 pt-0.5">
+                                    <h3
+                                        class={`activity-title text-2xl font-bold transition-colors duration-200 sm:text-[26px] ${
+                                            index === 0
+                                                ? "text-[#0F172A]"
+                                                : "font-normal text-[#94A3B8] group-hover:text-[#334155]"
+                                        }`}
+                                    >
+                                        {item.title}
+                                    </h3>
+
+                                    <p
+                                        class={`activity-desc mt-3 text-sm leading-relaxed text-[#475569] transition-all duration-300 sm:text-base ${
+                                            index === 0 ? "block" : "hidden"
+                                        }`}
+                                    >
+                                        {item.description}
+                                    </p>
+                                </div>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const items = document.querySelectorAll(".activity-item");
+    const images = document.querySelectorAll(".activity-image");
+
+    items.forEach((item, index) => {
+        item.addEventListener("click", () => {
+            // Reset all items
+            items.forEach((el) => {
+                el.setAttribute("data-active", "false");
+                const badge = el.querySelector(".activity-badge");
+                const title = el.querySelector(".activity-title");
+                const desc = el.querySelector(".activity-desc");
+
+                badge?.classList.remove(
+                    "border-[#1D6FA5]",
+                    "bg-[#1D6FA5]",
+                    "text-white",
+                );
+                badge?.classList.add(
+                    "border-[#334155]",
+                    "bg-transparent",
+                    "text-[#334155]",
+                );
+
+                title?.classList.remove("font-bold", "text-[#0F172A]");
+                title?.classList.add("font-normal", "text-[#94A3B8]");
+
+                desc?.classList.add("hidden");
+                desc?.classList.remove("block");
+            });
+
+            // Activate clicked item
+            item.setAttribute("data-active", "true");
+            const activeBadge = item.querySelector(".activity-badge");
+            const activeTitle = item.querySelector(".activity-title");
+            const activeDesc = item.querySelector(".activity-desc");
+
+            activeBadge?.classList.remove(
+                "border-[#334155]",
+                "bg-transparent",
+                "text-[#334155]",
+            );
+            activeBadge?.classList.add(
+                "border-[#1D6FA5]",
+                "bg-[#1D6FA5]",
+                "text-white",
+            );
+
+            activeTitle?.classList.remove("font-normal", "text-[#94A3B8]");
+            activeTitle?.classList.add("font-bold", "text-[#0F172A]");
+
+            activeDesc?.classList.remove("hidden");
+            activeDesc?.classList.add("block");
+
+            // Cross-fade matching image
+            images.forEach((img, imgIndex) => {
+                if (imgIndex === index) {
+                    img.classList.remove("opacity-0", "pointer-events-none");
+                    img.classList.add("opacity-100");
+                } else {
+                    img.classList.remove("opacity-100");
+                    img.classList.add("opacity-0", "pointer-events-none");
+                }
+            });
+        });
+    });
+</script>

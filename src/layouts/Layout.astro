@@ -10,57 +10,29 @@ const base = import.meta.env.BASE_URL;
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{orgName}</title>
     </head>
-    <body class="min-h-screen bg-[#F8FAF7] text-[#1B2B22] flex flex-col justify-between antialiased selection:bg-[#E8F3E8] selection:text-[#2E7D4F]">
+    <body class="min-h-screen bg-[#F0F7FF] text-[#0F172A] flex flex-col justify-between antialiased selection:bg-[#DBEAFE] selection:text-[#1D4ED8]">
         <!-- Minimal Header -->
-        <slot />
         <header class="w-full max-w-4xl mx-auto px-6 py-6 flex items-center justify-between">
             <a
                 href={`${base}/`}
-                class="flex items-center gap-2.5 text-xl font-bold text-[#2E7D4F]"
+                class="flex items-center gap-2.5 text-xl font-bold text-[#1D4ED8]"
             >
-                <span class="inline-block w-3.5 h-3.5 rounded-full bg-[#2E7D4F]"></span>
+                <span class="inline-block w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-[#1D4ED8] to-[#06B6D4]"></span>
                 <span>{orgName}</span>
             </a>
 
             <nav>
                 <a
                     href={`${base}/about`}
-                    class="text-base font-medium text-[#4F6357] hover:text-[#2E7D4F] transition-colors"
+                    class="text-base font-medium text-[#334155] hover:text-[#1D4ED8] transition-colors"
                 >
                     আমাদের সম্পর্কে
                 </a>
             </nav>
         </header>
-
-        <!-- Minimal Hero Section -->
-        <main class="w-full max-w-2xl mx-auto px-6 py-16 text-center">
-            <span class="inline-block px-3.5 py-1 mb-5 text-sm font-medium rounded-full bg-[#E8F3E8] text-[#2E7D4F]">
-                মানবতার সেবায় একসাথে
-            </span>
-
-            <h1 class="text-4xl sm:text-5xl font-bold leading-tight tracking-tight text-[#1B2B22] mb-6">
-                নতুন ভোরের আশায়, প্রতিটি মানুষের পাশে
-            </h1>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
-                <a
-                    href={`${base}/donate`}
-                    class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-[#E65127] hover:bg-[#C93E18] text-white font-semibold text-lg shadow-sm transition-colors"
-                >
-                    অনুদান দিন
-                </a>
-
-                <a
-                    href={`${base}/about`}
-                    class="w-full sm:w-auto px-8 py-3.5 rounded-lg border border-[#2E7D4F]/30 text-[#2E7D4F] hover:bg-[#E8F3E8] font-medium text-lg transition-colors"
-                >
-                    আমাদের সম্পর্কে জানুন →
-                </a>
-            </div>
-        </main>
-
+        <slot />
         <!-- Minimal Footer -->
-        <footer class="w-full max-w-4xl mx-auto px-6 py-6 text-center text-sm text-[#4F6357] border-t border-[#2E7D4F]/10">
+        <footer class="w-full max-w-4xl mx-auto px-6 py-6 text-center text-sm text-[#475569] border-t border-[#1D4ED8]/15">
             © ২০২৬ {orgName}
         </footer>
     </body>

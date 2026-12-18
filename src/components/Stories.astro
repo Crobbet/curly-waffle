@@ -1,0 +1,230 @@
+---
+// src/components/Stories.astro
+import { Image } from "astro:assets";
+
+// Swap these for your local images in src/assets/
+import story1Img from "../assets/hero-1.jpg";
+import story2Img from "../assets/hero-2.jpg";
+import story3Img from "../assets/hero-3.jpg";
+
+const base = import.meta.env.BASE_URL;
+
+const stories = [
+    {
+        id: "rafiq",
+        name: "রফিকুল ইসলাম",
+        role: "অভিভাবক • ঢাকা",
+        tag: "শিক্ষা সহায়তা",
+        quote: "আগে বই-খাতার খরচ জোগাতে হিমশিম খেতাম। বৃত্তি ও শিক্ষা সামগ্রী পাওয়ায় আমার ছেলে এখন নিয়মিত স্কুলে যাচ্ছে।",
+        detail: "স্থানীয় শিক্ষা সহায়তা কেন্দ্র থেকে পাঠ্যবই, ইউনিফর্ম ও মাসিক বৃত্তি যুক্ত হওয়ার পর পরিবারের ওপর চাপ অনেক কমেছে।",
+        image: story1Img,
+        accent: "from-blue-700 to-sky-600",
+    },
+    {
+        id: "taslima",
+        name: "তাসলিমা বেগম",
+        role: "স্বাস্থ্যকর্মী • পটুয়াখালী",
+        tag: "স্বাস্থ্যসেবা",
+        quote: "ভ্রাম্যমাণ মেডিকেল ক্যাম্প শুরু হওয়ার পর গ্রামের মা ও শিশুরা সময়মতো প্রাথমিক চিকিৎসা ও পরামর্শ পাচ্ছে।",
+        detail: "নিয়মিত স্বাস্থ্য পরীক্ষা ও সচেতনতা sessions-এর ফলে জরুরি অবস্থায় দ্রুত সিদ্ধান্ত নেওয়া সহজ হয়েছে।",
+        image: story2Img,
+        accent: "from-sky-600 to-cyan-500",
+    },
+    {
+        id: "nadia",
+        name: "নাদিয়া আক্তার",
+        role: "স্বেচ্ছাসেবক • খুলনা",
+        tag: "ত্রাণ ও পুনর্বাসন",
+        quote: "দুর্যোগের পর শুকনো খাবার ও বিশুদ্ধ পানির সাথে মানুষের মুখে যে স্বস্তির হাসি দেখেছি, সেটাই আমাদের এগিয়ে নেয়।",
+        detail: "স্থানীয় যুবকদের নিয়ে গঠিত দলটি দ্রুত ক্ষতিগ্রস্ত পরিবারগুলোর তালিকা তৈরি করে সরাসরি সহায়তা পৌঁছে দিয়েছে।",
+        image: story3Img,
+        accent: "from-indigo-700 to-blue-600",
+    },
+];
+---
+
+<section
+    id="stories"
+    class="relative overflow-hidden bg-gradient-to-b from-slate-50 to-blue-50/70 py-20 md:py-28"
+>
+    <div class="relative mx-auto max-w-6xl px-6">
+        <!-- Section Header -->
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+                <span class="inline-block rounded-full border border-blue-200 bg-blue-100 px-4 py-1 text-sm font-bold text-blue-800">
+                    মানুষের কথা
+                </span>
+                <h2 class="mt-3 text-3xl font-extrabold tracking-tight text-blue-950 sm:text-4xl">
+                    আমাদের কার্যক্রমের{" "}
+                    <span class="text-blue-600">বাস্তব গল্প</span>
+                </h2>
+            </div>
+            <p class="max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
+                যাদের অংশগ্রহণ ও সহায়তায় এই পরিবর্তনগুলো সম্ভব হচ্ছে, তাদের কয়েকটি
+                অভিজ্ঞতা।
+            </p>
+        </div>
+
+        <!-- Featured Story Card -->
+        <div class="mt-10 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-xl shadow-blue-900/10">
+            <div class="grid lg:grid-cols-12">
+                <!-- Photo Side -->
+                <div class="relative min-h-[280px] bg-blue-950 lg:col-span-5 lg:min-h-[420px]">
+                    {stories.map((story, index) => (
+                        <div
+                            data-story-panel={index}
+                            class={`story-panel absolute inset-0 transition-opacity duration-500 ${
+                                index === 0
+                                    ? "opacity-100"
+                                    : "pointer-events-none opacity-0"
+                            }`}
+                        >
+                            <Image
+                                src={story.image}
+                                alt={story.name}
+                                class="h-full w-full object-cover"
+                                loading={index === 0 ? "eager" : "lazy"}
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-blue-950/80 via-blue-950/20 to-transparent"></div>
+                            <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white">
+                                <span
+                                    class={`rounded-full bg-gradient-to-r ${story.accent} px-3.5 py-1 text-xs font-bold shadow`}
+                                >
+                                    {story.tag}
+                                </span>
+                                <span class="text-xs font-medium text-blue-100">
+                                    {story.role}
+                                </span>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                <!-- Quote Side -->
+                <div class="flex flex-col justify-between p-8 sm:p-10 lg:col-span-7 lg:p-12">
+                    {stories.map((story, index) => (
+                        <div
+                            data-story-copy={index}
+                            class={`story-copy ${index === 0 ? "block" : "hidden"}`}
+                        >
+                            <div class="text-5xl font-black leading-none text-amber-400 select-none">
+                                “
+                            </div>
+                            <blockquote class="mt-2 text-2xl font-bold leading-snug text-blue-950 sm:text-3xl">
+                                {story.quote}
+                            </blockquote>
+                            <p class="mt-5 text-base leading-relaxed text-slate-600">
+                                {story.detail}
+                            </p>
+
+                            <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-blue-100 pt-6">
+                                <div>
+                                    <div class="text-lg font-extrabold text-blue-950">
+                                        {story.name}
+                                    </div>
+                                    <div class="text-sm font-medium text-blue-600">
+                                        {story.role}
+                                    </div>
+                                </div>
+                                <a
+                                    href={`${base}/donate`}
+                                    class="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-red-600/25 transition hover:bg-red-700"
+                                >
+                                    এমন আরও গল্পে যুক্ত হোন
+                                </a>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+
+        <!-- Selector Cards -->
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+            {stories.map((story, index) => (
+                <button
+                    type="button"
+                    data-story-btn={index}
+                    aria-pressed={index === 0 ? "true" : "false"}
+                    class={`story-btn group rounded-2xl border p-5 text-left transition duration-200 ${
+                        index === 0
+                            ? "border-blue-600 bg-blue-950 text-white shadow-lg shadow-blue-900/20"
+                            : "border-blue-100 bg-white text-blue-950 hover:-translate-y-0.5 hover:border-sky-400 hover:shadow-md"
+                    }`}
+                >
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-base font-extrabold">
+                            {story.name}
+                        </span>
+                        <span
+                            class={`story-tag rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                                index === 0
+                                    ? "bg-amber-400 text-blue-950"
+                                    : "bg-blue-50 text-blue-700 group-hover:bg-sky-100"
+                            }`}
+                        >
+                            {story.tag}
+                        </span>
+                    </div>
+                    <p
+                        class={`story-snippet mt-2 line-clamp-2 text-sm leading-relaxed ${
+                            index === 0 ? "text-blue-100" : "text-slate-600"
+                        }`}
+                    >
+                        {story.quote}
+                    </p>
+                </button>
+            ))}
+        </div>
+    </div>
+</section>
+
+<script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>(".story-btn");
+    const panels = document.querySelectorAll<HTMLElement>(".story-panel");
+    const copies = document.querySelectorAll<HTMLElement>(".story-copy");
+
+    function selectStory(activeIndex: number) {
+        buttons.forEach((btn, idx) => {
+            const isActive = idx === activeIndex;
+            const tag = btn.querySelector(".story-tag");
+            const snippet = btn.querySelector(".story-snippet");
+
+            btn.setAttribute("aria-pressed", String(isActive));
+
+            btn.classList.toggle("border-blue-600", isActive);
+            btn.classList.toggle("bg-blue-950", isActive);
+            btn.classList.toggle("text-white", isActive);
+            btn.classList.toggle("shadow-lg", isActive);
+            btn.classList.toggle("shadow-blue-900/20", isActive);
+
+            btn.classList.toggle("border-blue-100", !isActive);
+            btn.classList.toggle("bg-white", !isActive);
+            btn.classList.toggle("text-blue-950", !isActive);
+
+            tag?.classList.toggle("bg-amber-400", isActive);
+            tag?.classList.toggle("text-blue-950", isActive);
+            tag?.classList.toggle("bg-blue-50", !isActive);
+            tag?.classList.toggle("text-blue-700", !isActive);
+
+            snippet?.classList.toggle("text-blue-100", isActive);
+            snippet?.classList.toggle("text-slate-600", !isActive);
+        });
+
+        panels.forEach((panel, idx) => {
+            const isActive = idx === activeIndex;
+            panel.classList.toggle("opacity-100", isActive);
+            panel.classList.toggle("opacity-0", !isActive);
+            panel.classList.toggle("pointer-events-none", !isActive);
+        });
+
+        copies.forEach((copy, idx) => {
+            copy.classList.toggle("block", idx === activeIndex);
+            copy.classList.toggle("hidden", idx !== activeIndex);
+        });
+    }
+
+    buttons.forEach((btn, idx) => {
+        btn.addEventListener("click", () => selectStory(idx));
+    });
+</script>

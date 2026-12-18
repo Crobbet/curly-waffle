@@ -6,7 +6,7 @@ interface Props {
 const { title = "Documentation" } = Astro.props;
 
 const currentPath = Astro.url.pathname;
-const orgName = "Children &s Oraganization";
+const orgName = "Children &s Organization";
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -18,7 +18,7 @@ const base = import.meta.env.BASE_URL;
     </head>
 
     <body>
-        <header class="w-full border-b border-[#2E7D4F]/10 bg-[#F8FAF7]/90 backdrop-blur sticky top-0 z-10">
+        <header class="w-full border-b border-[#2E7D4F]/10 bg-[#F8FAF7]/90 backdrop-blur sticky top-0 z-20">
             <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
                 <a
                     href={`${base}/`}
@@ -44,44 +44,49 @@ const base = import.meta.env.BASE_URL;
                 </nav>
             </div>
         </header>
-        <div class="flex min-h-screen">
-            <div class="w-64 bg-[#2E7D4F] rounded-3xl"></div>
-            <aside class="min-h-screen fixed w-64 shrink-0 p-4 border-[#2E7D4F]/10 bg-[#F8FAF7]/90 backdrop-blur">
-                <nav class="space-y-1">
+
+        <!-- Stack vertically on mobile, side-by-side on md+ screens -->
+        <div class="flex flex-col md:flex-row min-h-screen">
+            <!-- Spacer div: hidden on mobile, shown on md+ to offset the fixed aside -->
+            <div class="hidden md:block w-64 shrink-0 bg-[#2E7D4F] rounded-3xl"></div>
+
+            <!-- Sidebar: full width horizontal bar on mobile, fixed left sidebar on md+ -->
+            <aside class="w-full md:w-64 md:min-h-screen md:fixed shrink-0 p-3 md:p-4 border-b md:border-b-0 md:border-r border-[#2E7D4F]/10 bg-[#F8FAF7]/90 backdrop-blur z-10">
+                <nav class="flex flex-row md:flex-col gap-2 md:gap-0 md:space-y-1 overflow-x-auto">
                     <a
                         href={`${base}/docs/about1`}
                         class:list={[
-                            "block rounded px-3 py-2 text-sm",
+                            "whitespace-nowrap block rounded px-3 py-2 text-sm",
                             currentPath === "/docs/about1"
                                 ? "bg-[#2E7D4F] text-white"
                                 : "hover:bg-gray-100",
                         ]}
                     >
-                        About 1
+                        Organizational Charter
                     </a>
 
                     <a
                         href={`${base}/docs/about2`}
                         class:list={[
-                            "block rounded px-3 py-2 text-sm",
+                            "whitespace-nowrap block rounded px-3 py-2 text-sm",
                             currentPath === "/docs/about2"
                                 ? "bg-[#2E7D4F] text-white"
                                 : "hover:bg-gray-100",
                         ]}
                     >
-                        About 2
+                        সাংগঠনিক কাঠামো ও লোগো গাইডলাইন
                     </a>
 
                     <a
                         href={`${base}/docs/about3`}
                         class:list={[
-                            "block rounded px-3 py-2 text-sm",
+                            "whitespace-nowrap block rounded px-3 py-2 text-sm",
                             currentPath === "/docs/about3"
                                 ? "bg-[#2E7D4F] text-white"
                                 : "hover:bg-gray-100",
                         ]}
                     >
-                        About 3
+                        সাংগঠনিক কাঠামো ও কর্মবণ্টন নির্দেশিকা
                     </a>
                 </nav>
             </aside>

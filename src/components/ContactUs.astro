@@ -1,0 +1,52 @@
+---
+interface Props {
+    heading?: string;
+    subtitle?: string;
+    emailHref?: string;
+    contactHref?: string;
+    emailLabel?: string;
+    contactLabel?: string;
+}
+
+const base = import.meta.env.BASE_URL;
+
+const {
+    heading = "শিশুদের ভবিষ্যৎ রক্ষায় আমাদের সাথে কাজ করুন",
+    subtitle = "চিলড্রেন অ্যান্ড সোসাইটির সাথে যোগাযোগ করুন এবং শিশু অধিকার, জলবায়ু পরিবর্তন এবং শিক্ষার ক্ষেত্রে আমাদের উদ্যোগে অংশগ্রহণ করুন।",
+    emailHref = "mailto:contact@example.org",
+    contactHref = `${base}/contact`,
+    emailLabel = "ইমেইল পাঠান",
+    contactLabel = "এখনই যোগাযোগ করুন",
+} = Astro.props;
+---
+
+<section
+    lang="bn"
+    class="w-full rounded-2xl border border-[#0284C7]/20 bg-gradient-to-b from-[#F2F8FF] via-[#F7FBFF] to-[#EBF4FF] px-6 py-16 sm:py-20 text-center shadow-sm shadow-[#0F4C81]/10"
+>
+    <div class="mx-auto max-w-3xl space-y-6">
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight text-[#0F233C]">
+            {heading}
+        </h1>
+
+        <p class="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-[#45617D]">
+            {subtitle}
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3.5">
+            <a
+                href={emailHref}
+                class="inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#0F4C81] to-[#0284C7] hover:from-[#0C3D68] hover:to-[#0369A1] px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-sm shadow-[#0F4C81]/20 transition-all"
+            >
+                {emailLabel}
+            </a>
+
+            <a
+                href={contactHref}
+                class="inline-flex items-center justify-center rounded-lg border border-[#0284C7]/35 bg-white/90 hover:bg-[#E0F2FE] px-6 py-3 text-sm sm:text-base font-semibold text-[#0F4C81] transition-colors"
+            >
+                {contactLabel}
+            </a>
+        </div>
+    </div>
+</section>

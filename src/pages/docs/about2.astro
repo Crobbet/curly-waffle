@@ -4,35 +4,50 @@ import "../../styles/global.css";
 const base = import.meta.env.BASE_URL;
 
 const pillars = [
-    "Climate",
-    "Health",
-    "Information",
-    "Learning",
-    "Department",
-    "Environment",
-    "Nation",
-    "Science",
-    "Religion (Islam)",
+    { name: "Climate", classes: "bg-cyan-50 text-cyan-900 ring-cyan-200" },
+    { name: "Health", classes: "bg-sky-50 text-sky-900 ring-sky-200" },
+    {
+        name: "Information",
+        classes: "bg-indigo-50 text-indigo-900 ring-indigo-200",
+    },
+    { name: "Learning", classes: "bg-blue-50 text-blue-900 ring-blue-200" },
+    {
+        name: "Department",
+        classes: "bg-slate-100 text-slate-900 ring-slate-300",
+    },
+    {
+        name: "Environment",
+        classes: "bg-sky-100/70 text-cyan-950 ring-cyan-300",
+    },
+    { name: "Nation", classes: "bg-blue-100/70 text-blue-950 ring-blue-300" },
+    {
+        name: "Science",
+        classes: "bg-violet-50 text-indigo-950 ring-indigo-200",
+    },
+    {
+        name: "Religion (Islam)",
+        classes: "bg-teal-50 text-teal-900 ring-teal-200",
+    },
 ];
 
 const advisors = [
     {
         role: "১. প্রধান উপদেষ্টা (Chief Advisor)",
         area: "সামগ্রিক নীতি নির্ধারণ ও Nation",
-        duties: "সংস্থার গঠনতন্ত্র, জাতীয় পর্যায়ের দিকনির্দেশনা ও কৌশলগত পরামর্শ প্রদান।",
+        duties: "সংস্থার গঠনতন্ত্র, জাতীয় পর্যায়ের দিকনির্দেশনা ও কৌশলগত পরামর্শ প্রদান।",
         badge: 'CHIEF ADVISOR — মূল লোগোর চারপাশে ডাবল সোনালি রিং ও নিচে "Chief Advisor" রিবন।',
     },
     {
         role: "২. জলবায়ু ও পরিবেশ উপদেষ্টা (Climate & Environment Advisor)",
         area: "Climate & Environment",
         duties: "বৃক্ষরোপণ, জলবায়ু পরিবর্তন সচেতনতা ও পরিবেশ রক্ষা প্রকল্পের দিকনির্দেশনা।",
-        badge: "CLIMATE & ENV. ADVISOR — বাম পাশের সবুজ পাতা হাইলাইট করা গাঢ় সবুজ রিং লোগো।",
+        badge: "CLIMATE & ENV. ADVISOR — বাম পাশের সবুজ পাতা হাইলাইট করা গাঢ় নীল রিং লোগো।",
     },
     {
         role: "৩. স্বাস্থ্য ও চিকিৎসা উপদেষ্টা (Health & Medical Advisor)",
         area: "Health",
-        duties: "শিশু ও জনস্বাস্থ্য সুরক্ষা, ফ্রি মেডিকেল ক্যাম্প ও পুষ্টি বিষয়ক পরামর্শ।",
-        badge: "HEALTH ADVISOR — নিচে টিল-সবুজ ব্যাজ ও ক্ষুদ্র মেডিকেল ক্রস/হার্ট প্রতীক।",
+        duties: "শিশু ও জনস্বাস্থ্য সুরক্ষা, ফ্রি মেডিকেল ক্যাম্প ও পুষ্টি বিষয়ক পরামর্শ।",
+        badge: "HEALTH ADVISOR — নিচে স্কাই-ব্লু ব্যাজ ও ক্ষুদ্র মেডিকেল ক্রস/হার্ট প্রতীক।",
     },
     {
         role: "৪. শিক্ষা ও তথ্য উপদেষ্টা (Learning & Information Advisor)",
@@ -41,72 +56,72 @@ const advisors = [
         badge: "LEARNING & INFO ADVISOR — উন্মুক্ত বই প্রতীক হাইলাইট করা নেভি-গোল্ড বর্ডার লোগো।",
     },
     {
-        role: "৫. ধর্মীয় ও নৈতিক উপদেষ্টা (Islamic & Moral Advisor)",
+        role: "৫. ধর্মীয় ও নৈতিক উপদেষ্টা (Islamic & Moral Advisor)",
         area: "Religion (Islam)",
         duties: "ইসলামিক মূল্যবোধ, নৈতিক শিক্ষা ও হালাল-হারাম নীতিমালা তত্ত্বাবধান।",
-        badge: "ISLAMIC ADVISOR — উপরের সাদা-সবুজ অর্ধচন্দ্র হাইলাইট করা পান্না-সবুজ ব্যাজ লোগো।",
+        badge: "ISLAMIC ADVISOR — উপরের সাদা-সায়ান অর্ধচন্দ্র হাইলাইট করা টিল-ব্লু ব্যাজ লোগো।",
     },
     {
         role: "৬. বিজ্ঞান ও প্রযুক্তি উপদেষ্টা (Science & Tech Advisor)",
         area: "Science & Information",
-        duties: "শিশুদের বিজ্ঞানমনস্ক করে গড়ে তোলা ও ডিজিটাল প্ল্যাটফর্ম পরিচালনা।",
+        duties: "শিশুদের বিজ্ঞানমনস্ক করে গড়ে তোলা ও ডিজিটাল প্ল্যাটফর্ম পরিচালনা।",
         badge: "SCIENCE ADVISOR — মাঝের সোনালি পরমাণু (Atom) প্রতীক হাইলাইট করা সংস্করণ।",
     },
     {
-        role: "৭. বিভাগীয় ও প্রশাসনিক উপদেষ্টা (Departmental Advisor)",
+        role: "৭. বিভাগীয় ও প্রশাসনিক উপদেষ্টা (Departmental Advisor)",
         area: "Department & Nation",
-        duties: "বিভিন্ন বিভাগ ও আঞ্চলিক শাখার সমন্বয় সাধন।",
+        duties: "বিভিন্ন বিভাগ ও আঞ্চলিক শাখার সমন্বয় সাধন।",
         badge: "DEPT. ADVISOR — গ্লোব বা পৃথিবী অংশ হাইলাইট করা প্রাতিষ্ঠানিক সিল লোগো।",
     },
 ];
 
 const ambassadors = [
     {
-        title: "National Brand Ambassador (জাতীয় শুভেচ্ছাদূত)",
-        scope: "জাতীয় পর্যায়ে সংস্থার প্রতিনিধিত্ব, গণমাধ্যম ও বড় ইভেন্টে সংস্থার ভিশন তুলে ধরা।",
+        title: "National Brand Ambassador (জাতীয় শুভেচ্ছাদূত)",
+        scope: "জাতীয় পর্যায়ে সংস্থার প্রতিনিধিত্ব, গণমাধ্যম ও বড় ইভেন্টে সংস্থার ভিশন তুলে ধরা।",
         visual: 'NATIONAL AMBASSADOR — নিচে সোনালি ব্যানারে "Brand Ambassador" ও পাশে তারকা চিহ্ন।',
     },
     {
         title: "Green & Climate Ambassador (পরিবেশ ও জলবায়ু দূত)",
         scope: "জলবায়ু রক্ষা ও পরিবেশবান্ধব ক্যাম্পেইনে তরুণদের উদ্বুদ্ধ করা।",
-        visual: "GREEN AMBASSADOR — সবুজ পাতা ও পৃথিবীর আইকনযুক্ত বিশেষ রাউন্ড ব্যাজ লোগো।",
+        visual: "GREEN AMBASSADOR — সায়ান-নীল পাতা ও পৃথিবীর আইকনযুক্ত বিশেষ রাউন্ড ব্যাজ লোগো।",
     },
     {
         title: "Science & Learning Ambassador (বিজ্ঞান ও শিক্ষা দূত)",
-        scope: "বিজ্ঞান মেলা, অলিম্পিয়াড ও শিশুদের শিক্ষামূলক কর্মকাণ্ডের প্রচারণা।",
-        visual: "SCIENCE & EDU AMBASSADOR — উন্মুক্ত বই ও পরমাণু চিহ্ন সমন্বিত সোনালি-সবুজ ব্যাজ।",
+        scope: "বিজ্ঞান মেলা, অলিম্পিয়াড ও শিশুদের শিক্ষামূলক কর্মকাণ্ডের প্রচারণা।",
+        visual: "SCIENCE & EDU AMBASSADOR — উন্মুক্ত বই ও পরমাণু চিহ্ন সমন্বিত সোনালি-নীল ব্যাজ।",
     },
     {
         title: "Campus / Youth Ambassador (ক্যাম্পাস ও যুব প্রতিনিধি)",
-        scope: "স্কুল, কলেজ ও বিশ্ববিদ্যালয় পর্যায়ে সংস্থার কার্যক্রম ও স্বেচ্ছাসেবক সংগ্রহ।",
-        visual: "YOUTH AMBASSADOR — মূল লোগোর মিনিমাল সংস্করণ ও নিচে হালকা সবুজ ফন্ট।",
+        scope: "স্কুল, কলেজ ও বিশ্ববিদ্যালয় পর্যায়ে সংস্থার কার্যক্রম ও স্বেচ্ছাসেবক সংগ্রহ।",
+        visual: "YOUTH AMBASSADOR — মূল লোগোর মিনিমাল সংস্করণ ও নিচে হালকা নীল ফন্ট।",
     },
 ];
 
 const executiveRoles = [
     {
         name: "Founder & Chairman / President (প্রতিষ্ঠাতা ও সভাপতি)",
-        duty: "সংস্থার সর্বোচ্চ নির্বাহী প্রধান, চূড়ান্ত অনুমোদন ও নেতৃত্ব প্রদান।",
-        style: "মূল অফিসিয়াল লোগো (গাঢ় সবুজ #064E3B ও সোনালি #D4AF37 বর্ডার) + গোল্ডেন সিল।",
+        duty: "সংস্থার সর্বোচ্চ নির্বাহী প্রধান, চূড়ান্ত অনুমোদন ও নেতৃত্ব প্রদান।",
+        style: "মূল অফিসিয়াল লোগো (গাঢ় নীল #0F4C81 ও সোনালি #D4AF37 বর্ডার) + গোল্ডেন সিল।",
     },
     {
         name: "General Secretary (সাধারণ সম্পাদক)",
-        duty: "দৈনন্দিন প্রশাসন, সভা পরিচালনা ও সকল বিভাগের রিপোর্ট সমন্বয়।",
-        style: 'মূল অফিসিয়াল লোগো + নিচে গাঢ় সবুজ রিবনে "General Secretary" লেখা।',
+        duty: "দৈনন্দিন প্রশাসন, সভা পরিচালনা ও সকল বিভাগের রিপোর্ট সমন্বয়।",
+        style: 'মূল অফিসিয়াল লোগো + নিচে গাঢ় নীল রিবনে "General Secretary" লেখা।',
     },
     {
-        name: "Departmental Directors — ৯টি বিভাগ (বিভাগীয় পরিচালক)",
+        name: "Departmental Directors — ৯টি বিভাগ (বিভাগীয় পরিচালক)",
         duty: "Climate, Health, Info, Learning, Islam, Environment, Nation, Science ও Admin বিভাগের প্রধান।",
         style: "প্রতিটি বিভাগের নামের আদ্যক্ষর বা প্রতীকসহ আলাদা রঙের রিবন লোগো।",
     },
     {
         name: "Information & Media Secretary (তথ্য ও প্রচার সম্পাদক)",
-        duty: "সংস্থার ওয়েবসাইট, সোশ্যাল মিডিয়া, প্রেস বিজ্ঞপ্তি ও তথ্য সংরক্ষণ।",
-        style: "মূল লোগোর সাথে ডিজিটাল ওয়েভ বা ইনফরমেশন আইকনযুক্ত মিডিয়া ওয়াটারমার্ক লোগো।",
+        duty: "সংস্থার ওয়েবসাইট, সোশ্যাল মিডিয়া, প্রেস বিজ্ঞপ্তি ও তথ্য সংরক্ষণ।",
+        style: "মূল লোগোর সাথে ডিজিটাল ওয়েভ বা ইনফরমেশন আইকনযুক্ত মিডিয়া ওয়াটারমার্ক লোগো।",
     },
     {
         name: "Executive Member & Volunteer (কার্যনির্বাহী সদস্য ও স্বেচ্ছাসেবক)",
-        duty: "মাঠ পর্যায়ে প্রকল্প বাস্তবায়ন, ত্রাণ, বৃক্ষরোপণ ও শিক্ষাদান কার্যক্রম।",
+        duty: "মাঠ পর্যায়ে প্রকল্প বাস্তবায়ন, ত্রাণ, বৃক্ষরোপণ ও শিক্ষাদান কার্যক্রম।",
         style: 'সাদা ব্যাকগ্রাউন্ডে মূল লোগো এবং নিচে "Volunteer / Member" লেখা আইডি কার্ড লোগো।',
     },
 ];
@@ -115,46 +130,50 @@ const executiveRoles = [
 <DocLayout>
     <article
         lang="bn"
-        class="space-y-8 rounded-xl border border-emerald-900/15 bg-white p-6 text-slate-800 shadow-sm"
+        class="space-y-8 rounded-2xl border border-[#0284C7]/20 bg-gradient-to-b from-white via-[#F8FCFF] to-[#F0F7FF] p-6 sm:p-8 text-[#0F233C] shadow-md shadow-[#0F4C81]/10"
     >
-        <header class="border-b border-amber-500/40 pb-4">
-            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-800">
+        <header class="rounded-xl bg-gradient-to-br from-[#0F4C81] via-[#1565C0] to-[#0284C7] p-6 text-white shadow-sm border border-[#7DD3FC]/30">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#BAE6FD]">
                 Placeholder Component • Organizational Structure &amp; Logos
             </p>
-            <h1 class="mt-1 text-2xl font-bold text-emerald-950">
+            <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold text-white">
                 Children &amp;d Organization — সাংগঠনিক কাঠামো ও লোগো গাইডলাইন
             </h1>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                মূল লোগোতে গাঢ় সবুজ পৃথিবীর বৃত্ত, সোনালি বর্ডার, সবুজ পাতা, উন্মুক্ত বই,
-                পরমাণু প্রতীক ও অর্ধচন্দ্র সমন্বিতভাবে যুক্ত রয়েছে। প্রধান রঙ: গাঢ় পান্না
-                সবুজ (#064E3B), উষ্ণ সোনালি (#D4AF37) এবং পরিচ্ছন্ন সাদা।
+            <p class="mt-2 text-sm leading-relaxed text-[#E0F2FE]">
+                মূল লোগোতে গাঢ় নীল পৃথিবীর বৃত্ত, সোনালি বর্ডার, সবুজ পাতা, উন্মুক্ত বই,
+                পরমাণু প্রতীক ও অর্ধচন্দ্র সমন্বিতভাবে যুক্ত রয়েছে। প্রধান রঙ: গাঢ় রয়েল
+                ব্লু (#0F4C81), উজ্জ্বল স্কাই ব্লু (#0284C7), উষ্ণ সোনালি (#D4AF37) এবং
+                পরিচ্ছন্ন সাদা।
             </p>
-            <div class="mt-3 flex flex-wrap gap-2">
+            <div class="mt-4 flex flex-wrap gap-2">
                 {pillars.map((pillar) => (
-                    <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-900 ring-1 ring-emerald-200">
-                        {pillar}
+                    <span
+                        class={`rounded-full px-3 py-1 text-xs font-medium ring-1 ${pillar.classes}`}
+                    >
+                        {pillar.name}
                     </span>
                 ))}
             </div>
         </header>
 
         <section class="space-y-3">
-            <h2 class="text-lg font-bold text-emerald-900">
-                ১. বিষয়ভিত্তিক উপদেষ্টা পরিষদ (Advisory Board)
+            <h2 class="text-lg font-bold text-[#0F4C81] flex items-center gap-2">
+                <span class="inline-block w-2 h-6 rounded-full bg-gradient-to-b from-[#0284C7] to-[#1D4ED8]"></span>
+                ১. বিষয়ভিত্তিক উপদেষ্টা পরিষদ (Advisory Board)
             </h2>
             <div class="grid gap-3 md:grid-cols-2">
                 {advisors.map((item) => (
-                    <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
-                        <h3 class="font-semibold text-emerald-950">
+                    <div class="rounded-xl border border-[#0284C7]/20 bg-white p-4 shadow-sm shadow-[#0F4C81]/5 hover:border-[#0284C7]/45 transition-colors">
+                        <h3 class="font-semibold text-[#0F4C81]">
                             {item.role}
                         </h3>
-                        <p class="mt-1 text-xs font-medium text-amber-800">
-                            বিষয়: {item.area}
+                        <p class="mt-1 text-xs font-medium text-[#0369A1]">
+                            বিষয়: {item.area}
                         </p>
-                        <p class="mt-1.5 text-sm text-slate-700">
+                        <p class="mt-1.5 text-sm text-[#335C81]">
                             {item.duties}
                         </p>
-                        <p class="mt-2 rounded bg-white p-2 text-xs text-slate-600 ring-1 ring-slate-200">
+                        <p class="mt-2.5 rounded-lg bg-[#F0F9FF] p-2.5 text-xs text-[#0C4A6E] ring-1 ring-[#BAE6FD]">
                             {item.badge}
                         </p>
                     </div>
@@ -163,17 +182,18 @@ const executiveRoles = [
         </section>
 
         <section class="space-y-3">
-            <h2 class="text-lg font-bold text-emerald-900">
+            <h2 class="text-lg font-bold text-[#0F4C81] flex items-center gap-2">
+                <span class="inline-block w-2 h-6 rounded-full bg-gradient-to-b from-[#06B6D4] to-[#0284C7]"></span>
                 ২. ব্র্যান্ড অ্যাম্বাসেডর (Brand Ambassador)
             </h2>
             <div class="grid gap-3 sm:grid-cols-2">
                 {ambassadors.map((amb) => (
-                    <div class="rounded-lg border border-emerald-200/80 bg-emerald-50/40 p-4">
-                        <h3 class="font-semibold text-emerald-950">
+                    <div class="rounded-xl border border-[#38BDF8]/30 bg-gradient-to-br from-[#F0F9FF] to-[#E0F2FE]/60 p-4">
+                        <h3 class="font-semibold text-[#0C4A6E]">
                             {amb.title}
                         </h3>
-                        <p class="mt-1 text-sm text-slate-700">{amb.scope}</p>
-                        <p class="mt-2 text-xs text-emerald-900">
+                        <p class="mt-1 text-sm text-[#335C81]">{amb.scope}</p>
+                        <p class="mt-2 text-xs font-medium text-[#0369A1]">
                             {amb.visual}
                         </p>
                     </div>
@@ -182,26 +202,29 @@ const executiveRoles = [
         </section>
 
         <section class="space-y-3">
-            <h2 class="text-lg font-bold text-emerald-900">
-                ৩. নির্বাহী ও সাংগঠনিক পদসমূহ এবং ব্র্যান্ডিং নিয়ম
+            <h2 class="text-lg font-bold text-[#0F4C81] flex items-center gap-2">
+                <span class="inline-block w-2 h-6 rounded-full bg-gradient-to-b from-[#1D4ED8] to-[#3730A3]"></span>
+                ৩. নির্বাহী ও সাংগঠনিক পদসমূহ এবং ব্র্যান্ডিং নিয়ম
             </h2>
             <div class="space-y-2.5">
                 {executiveRoles.map((role) => (
-                    <div class="rounded-lg border border-slate-200 p-3.5">
-                        <p class="font-semibold text-slate-900">{role.name}</p>
-                        <p class="mt-1 text-sm text-slate-700">{role.duty}</p>
-                        <p class="mt-1 text-xs text-slate-500">{role.style}</p>
+                    <div class="rounded-xl border border-[#0284C7]/20 bg-white hover:bg-[#F8FCFF] transition-colors p-4">
+                        <p class="font-semibold text-[#0F233C]">{role.name}</p>
+                        <p class="mt-1 text-sm text-[#335C81]">{role.duty}</p>
+                        <p class="mt-1.5 text-xs text-[#0284C7] font-medium">
+                            {role.style}
+                        </p>
                     </div>
                 ))}
             </div>
-            <div class="rounded-lg border border-amber-300 bg-amber-50/70 p-4 text-sm text-slate-800">
-                <p class="font-semibold text-amber-950">
+            <div class="rounded-xl border border-[#F59E0B]/40 bg-gradient-to-r from-[#FFFBEB] to-[#FEF3C7]/70 p-4 text-sm text-[#1E293B]">
+                <p class="font-semibold text-[#92400E]">
                     ৪. লোগো ব্যবহারের নির্দেশিকা
                 </p>
-                <p class="mt-1">
+                <p class="mt-1 text-[#78350F]">
                     ভিজিটিং কার্ড, আইডি কার্ড ও প্যাডে বামে মূল গোল লোগো এবং ডানে
                     &ldquo;Children &amp;d Organization&rdquo; ও নিচে পদবি
-                    ব্যবহার করতে হবে। অনুমতি ছাড়া মূল বৃত্তাকার প্রতীকের আকৃতি পরিবর্তন
+                    ব্যবহার করতে হবে। অনুমতি ছাড়া মূল বৃত্তাকার প্রতীকের আকৃতি পরিবর্তন
                     করা যাবে না।
                 </p>
             </div>
